@@ -9,6 +9,7 @@ connectDB();
 
 app.use(express.json());
 
+
 app.post('/posts', async (req, res) => {
     try {
         const { title, content } = req.body;
