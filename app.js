@@ -56,7 +56,6 @@ app.put('/posts/:id', async (req, res) => {
     }
 });
 
-// DELETE /posts/:id: Remove a post and all its comments
 app.delete('/posts/:id', async (req, res) => {
     try {
         const { id } = req.params;
@@ -66,7 +65,6 @@ app.delete('/posts/:id', async (req, res) => {
             return res.status(404).json({ error: 'Post not found' });
         }
         
-        // Delete all comments associated with this post
         await Comment.deleteMany({ postId: id });
         
         res.json({ message: 'Post and associated comments deleted successfully' });
@@ -75,7 +73,6 @@ app.delete('/posts/:id', async (req, res) => {
     }
 });
 
-// POST /posts/:id/comments: Add a comment to a post
 app.post('/posts/:id/comments', async (req, res) => {
     try {
         const { id } = req.params;
@@ -104,12 +101,10 @@ app.post('/posts/:id/comments', async (req, res) => {
     }
 });
 
-// GET /posts/:id/comments: List comments for a post
 app.get('/posts/:id/comments', async (req, res) => {
     try {
         const { id } = req.params;
         
-        // Check if post exists
         const post = await Post.findById(id);
         if (!post) {
             return res.status(404).json({ error: 'Post not found' });
@@ -122,7 +117,6 @@ app.get('/posts/:id/comments', async (req, res) => {
     }
 });
 
-// DELETE /comments/:id: Delete a specific comment
 app.delete('/comments/:id', async (req, res) => {
     try {
         const { id } = req.params;
